@@ -1,0 +1,287 @@
+
+<div class="login-container">
+
+  <!-- LEFT SIDE: ERP BRANDING -->
+
+  <div class="left-panel">
+
+    <!-- BRAND LOGO -->
+
+    <div class="brand">
+
+      <div class="brand-icon">
+        🎓
+      </div>
+
+      <div class="brand-name">
+        College<span>ERP</span>
+      </div>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+
+    <div class="left-content">
+
+      <div class="welcome-label">
+        <span class="label-line"></span>
+         ONE PLATFORM, THREE PORTALS
+      </div>
+
+      <h1>
+        College ERP
+        <span>Management System</span>
+      </h1>
+
+      <p class="description">
+        Manage your college operations efficiently with a centralized ERP system. 
+        Simplify administration, support teachers and provide students with easy access
+        to their academic information.
+      </p>
+
+
+      <!-- FEATURES -->
+
+      <div class="feature-list">
+
+        <div class="feature-item">
+
+          <div class="feature-icon">
+            📚
+          </div>
+
+          <div>
+            <h3>Student Department</h3>
+            <p>Manage courses, attendance and examination records.</p>
+          </div>
+
+        </div>
+
+
+        <div class="feature-item">
+
+          <div class="feature-icon">
+            👨‍🏫
+          </div>
+
+          <div>
+            <h3>Teacher Department</h3>
+            <p>Bring students and faculty together in one place.</p>
+          </div>
+
+        </div>
+
+
+        <div class="feature-item">
+
+          <div class="feature-icon">
+            📊
+          </div>
+
+          <div>
+            <h3>Admin Department</h3>
+            <p>Manage college activities and important reports.</p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- LEFT FOOTER -->
+
+    <div class="left-footer">
+      <span>© 2026 CampusConnect</span>
+      <span>Smart Campus. Smarter Future.</span>
+    </div>
+
+
+    <!-- DECORATIVE ELEMENTS -->
+
+    <div class="circle circle-one"></div>
+    <div class="circle circle-two"></div>
+    <div class="circle circle-three"></div>
+
+  </div>
+
+
+
+  <!-- RIGHT SIDE: LOGIN FORM -->
+
+  <div class="right-panel">
+
+    <div class="login-wrapper">
+
+      <div class="login-card">
+
+        <!-- LOGIN HEADING -->
+
+        <div class="logo">
+
+          <div class="login-icon">
+            🔐
+          </div>
+
+          <h1>Welcome Back!</h1>
+
+          <p>
+            Sign in to access your college dashboard
+          </p>
+
+        </div>
+
+
+        <!-- ROLE SELECTION -->
+
+        <div class="role-heading">
+          Select Your Role
+        </div>
+
+        <div class="role-selector">
+
+          <button
+            type="button"
+            *ngFor="let role of roles"
+            [class.active]="selectedRole === role.name"
+            (click)="selectRole(role.name)">
+
+            <span>{{ role.icon }}</span>
+
+            {{ role.name }}
+
+          </button>
+
+        </div>
+
+
+        <!-- LOGIN FORM -->
+
+        <form (ngSubmit)="login()">
+
+          <!-- USERNAME -->
+
+          <div class="form-group">
+
+            <label>Username / Email</label>
+
+            <div class="input-wrapper">
+
+              <span class="input-icon">👤</span>
+
+              <input
+                type="text"
+                name="username"
+                [(ngModel)]="username"
+                placeholder="Enter your username"
+                autocomplete="username"
+                required
+              />
+
+            </div>
+
+          </div>
+
+
+          <!-- PASSWORD -->
+
+          <div class="form-group">
+
+            <label>Password</label>
+
+            <div class="input-wrapper">
+
+              <span class="input-icon">🔒</span>
+
+              <input
+                [type]="showPassword ? 'text' : 'password'"
+                name="password"
+                [(ngModel)]="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              />
+
+              <button
+                type="button"
+                class="password-toggle"
+                (click)="togglePassword()">
+
+                {{ showPassword ? '🙈' : '👁️' }}
+
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <!-- OPTIONS -->
+
+          <div class="options">
+
+            <label>
+              <input type="checkbox" name="rememberMe">
+              <span>Remember me</span>
+            </label>
+
+            <a
+              href="javascript:void(0)"
+              (click)="forgotPassword()">
+
+              Forgot Password?
+
+            </a>
+
+          </div>
+
+
+          <!-- LOGIN BUTTON -->
+
+          <button type="submit" class="login-btn">
+
+            <span>Login to Dashboard</span>
+
+            <span class="arrow">→</span>
+
+          </button>
+
+        </form>
+
+
+        <!-- REGISTER -->
+
+        <div class="register">
+
+          <p>New college joining our platform?</p>
+
+          <a
+            href="javascript:void(0)"
+            (click)="registerCollege()">
+
+            Register Your College →
+
+          </a>
+
+        </div>
+
+
+        <!-- SECURITY FOOTER -->
+
+        <div class="security-footer">
+
+          <span>🔒</span>
+
+          Secure College ERP Portal
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
