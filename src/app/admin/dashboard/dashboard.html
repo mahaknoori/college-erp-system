@@ -1,0 +1,126 @@
+
+<div class="portal-page">
+
+  <!-- Page Heading -->
+  <div class="page-heading">
+    <div>
+      <h1>Admin Dashboard</h1>
+      <p>Manage your college operations in one place.</p>
+    </div>
+
+    <span class="page-heading-icon">📊</span>
+  </div>
+
+  <!-- Welcome Banner -->
+  <div class="welcome-banner">
+
+    <div>
+      <h1>Hello, {{ adminName }}! 👋</h1>
+      <p>
+        Welcome to College ERP Administration Portal.
+        Here's your college overview today.
+      </p>
+    </div>
+
+    <div class="welcome-icon">🏛️</div>
+
+  </div>
+
+  <!-- Statistics -->
+  <div class="stats-grid">
+
+    <div class="stat-card" *ngFor="let stat of stats">
+
+      <div class="stat-info">
+        <p>{{ stat.title }}</p>
+        <h2>{{ stat.value }}</h2>
+        <small>{{ stat.description }}</small>
+      </div>
+
+      <div class="stat-icon">
+        {{ stat.icon }}
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Dashboard Content -->
+  <div class="dashboard-content">
+
+    <!-- Recent Students -->
+    <div class="content-card">
+
+      <div class="card-heading">
+        <h3>Recent Students</h3>
+        <span>🎓</span>
+      </div>
+
+      <div class="table-wrapper">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>Student Name</th>
+              <th>Roll Number</th>
+              <th>Department</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr *ngFor="let student of recentStudents">
+
+              <td>{{ student.name }}</td>
+              <td>{{ student.rollNo }}</td>
+              <td>{{ student.department }}</td>
+
+              <td>
+                <span class="status-active">
+                  {{ student.status }}
+                </span>
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+    <!-- Announcements -->
+    <div class="content-card">
+
+      <div class="card-heading">
+        <h3>Latest Announcements</h3>
+        <span>📢</span>
+      </div>
+
+      <div class="announcement-list">
+
+        <div class="announcement-item"
+          *ngFor="let item of announcements">
+
+          <div class="announcement-icon">
+            {{ item.icon }}
+          </div>
+
+          <div>
+            <h4>{{ item.title }}</h4>
+            <p>{{ item.date }}</p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
