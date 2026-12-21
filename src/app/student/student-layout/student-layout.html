@@ -1,0 +1,180 @@
+<div class="student-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <!-- LOGO -->
+
+        <div class="brand">
+
+            <div class="brand-icon">🎓</div>
+
+            <div class="brand-name">
+                College<span>ERP</span>
+            </div>
+
+        </div>
+
+
+        <!-- STUDENT INFO -->
+
+        <div class="student-info">
+
+            <div class="student-avatar">
+                👩‍🎓
+            </div>
+
+            <div>
+                <h3>{{ studentName }}</h3>
+                <p>Student Portal</p>
+            </div>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <div class="menu-heading">
+            MAIN MENU
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a *ngFor="let item of menuItems" [routerLink]="[item.route]" routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: true }" class="menu-item">
+
+                <span class="menu-icon">{{ item.icon }}</span>
+
+                <span>{{ item.name }}</span>
+
+            </a>
+
+        </nav>
+
+
+        <!-- SIDEBAR FOOTER -->
+
+        <div class="sidebar-footer">
+
+            <button class="logout-btn" (click)="logout()">
+
+                <span>🚪</span>
+
+                Logout
+
+            </button>
+
+            <p>© 2026 CollegeERP</p>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- TOP HEADER -->
+
+
+        <header class="global-header">
+
+            <!-- LEFT SIDE -->
+
+            <div class="header-left">
+
+                <div class="mobile-brand">
+                    🎓 <span>CollegeERP</span>
+                </div>
+
+                <div class="header-title">
+                    <h2>Student Portal</h2>
+                    <p>Manage your academics in one place.</p>
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT SIDE -->
+
+            <div class="header-right">
+
+                <!-- NOTIFICATIONS -->
+
+                <button class="notification-btn" aria-label="Notifications" title="Notifications">
+                    🔔
+                    <span class="notification-dot"></span>
+                </button>
+
+
+                <!-- PROFILE -->
+
+                <div class="header-profile">
+
+                    <div class="profile-avatar">
+                        👩‍🎓
+                    </div>
+
+                    <div class="profile-details">
+                        <h4>{{ studentName }}</h4>
+                        <p>Student</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- CHILD PAGES LOAD HERE -->
+
+        <section class="page-content">
+
+            <router-outlet></router-outlet>
+
+        </section>
+
+
+        <!-- GLOBAL FOOTER -->
+
+        <footer class="global-footer">
+
+            <div class="footer-left">
+
+                <div class="footer-brand">
+                    🎓 College<span>ERP</span>
+                </div>
+
+                <p>
+                    Smart Campus. Smarter Future.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <a href="javascript:void(0)">Privacy Policy</a>
+
+                <a href="javascript:void(0)">Terms & Conditions</a>
+
+                <a href="mailto:support@collegeerp.com">Contact Support</a>
+
+            </div>
+
+
+            <div class="footer-copyright">
+
+                © 2026 CollegeERP. All rights reserved.
+
+            </div>
+
+        </footer>
+
+
+    </main>
+
+</div>

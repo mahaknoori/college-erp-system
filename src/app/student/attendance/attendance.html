@@ -1,0 +1,94 @@
+
+<div class="portal-page">
+
+  <div class="page-heading">
+    <div>
+      <h1>My Attendance</h1>
+      <p>Track your academic attendance records.</p>
+    </div>
+    <span class="page-heading-icon">📅</span>
+  </div>
+
+  <div class="attendance-overview">
+
+    <div class="attendance-circle">
+      <strong>{{ totalAttendance }}%</strong>
+      <span>Overall Attendance</span>
+    </div>
+
+    <p>Your attendance is currently above the
+      required 75% threshold.
+    </p>
+
+  </div>
+
+  <div class="stats-grid">
+
+    <div class="stat-card"
+      *ngFor="let stat of attendanceStats">
+
+      <div class="stat-icon">{{ stat.icon }}</div>
+
+      <p>{{ stat.title }}</p>
+
+      <h2>{{ stat.value }}</h2>
+
+    </div>
+
+  </div>
+
+  <div class="content-card">
+
+    <h3>Subject-wise Attendance</h3>
+
+    <div class="table-wrapper">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th>Total Classes</th>
+            <th>Attended</th>
+            <th>Percentage</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let subject of subjects">
+
+            <td>{{ subject.name }}</td>
+            <td>{{ subject.total }}</td>
+            <td>{{ subject.attended }}</td>
+
+            <td>
+              <strong>{{ subject.percentage }}%</strong>
+              <div class="progress-bar">
+                <div class="progress-fill"
+                  [style.width.%]="subject.percentage">
+                </div>
+              </div>
+            </td>
+
+            <td>
+              <span [class]="subject.percentage >= 75
+                ? 'status-active' : 'status-warning'">
+                {{ subject.percentage >= 75
+                  ? 'Good' : 'Low' }}
+              </span>
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
+

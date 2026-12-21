@@ -1,0 +1,89 @@
+
+<div class="portal-page">
+
+  <div class="page-heading">
+    <div>
+      <h1>My Results</h1>
+      <p>View your academic performance and examination results.</p>
+    </div>
+    <span class="page-heading-icon">🏆</span>
+  </div>
+
+  <div class="result-summary">
+
+    <div class="result-card">
+      <p>Current CGPA</p>
+      <h2>{{ academicSummary.cgpa }}</h2>
+    </div>
+
+    <div class="result-card">
+      <p>Current SGPA</p>
+      <h2>{{ academicSummary.sgpa }}</h2>
+    </div>
+
+    <div class="result-card">
+      <p>Semester</p>
+      <h2>{{ academicSummary.semester }}</h2>
+    </div>
+
+    <div class="result-card">
+      <p>Result Status</p>
+      <h2>{{ academicSummary.result }}</h2>
+    </div>
+
+  </div>
+
+  <div class="content-card">
+
+    <div class="result-heading">
+      <div>
+        <h3>Semester Examination Results</h3>
+        <p>Subject-wise marks and grades</p>
+      </div>
+
+      <span class="status-active">
+        {{ academicSummary.result }}
+      </span>
+    </div>
+
+    <div class="table-wrapper">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th>Internal Marks</th>
+            <th>External Marks</th>
+            <th>Total</th>
+            <th>Grade</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let subject of subjects">
+
+            <td>{{ subject.name }}</td>
+            <td>{{ subject.internal }}</td>
+            <td>{{ subject.external }}</td>
+            <td><strong>{{ subject.total }}/100</strong></td>
+
+            <td>
+              <span class="grade-badge">
+                {{ subject.grade }}
+              </span>
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
+
