@@ -2,10 +2,8 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-<<<<<<< Updated upstream
-=======
 import { Router, RouterLink } from '@angular/router';
->>>>>>> Stashed changes
+
 
 @Component({
   selector: 'app-login',
@@ -15,12 +13,8 @@ import { Router, RouterLink } from '@angular/router';
   styleUrl: './login.css'
 })
 export class Login {
-<<<<<<< Updated upstream
-=======
 
   constructor(private router: Router) {}
->>>>>>> Stashed changes
-
   selectedRole = ' ';
 
   username = '';
@@ -51,9 +45,8 @@ export class Login {
       return;
     }
 
-<<<<<<< Updated upstream
     alert(this.selectedRole + ' Login Successful!');
-=======
+
     // Admin Login
     if (this.selectedRole === 'Admin') {
 
@@ -95,7 +88,6 @@ export class Login {
       return;
     }
 
->>>>>>> Stashed changes
   }
 
   forgotPassword() {

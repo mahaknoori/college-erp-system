@@ -2,8 +2,6 @@
 import { Routes } from '@angular/router';
 
 import { Login } from './login/login';
-<<<<<<< Updated upstream
-=======
 import { Registration } from './registration/registration';
 
 // Student Components
@@ -13,7 +11,7 @@ import { Profile } from './student/profile/profile';
 import { Attendance } from './student/attendance/attendance';
 import { Fees } from './student/fees/fees';
 import { Results } from './student/results/results';
->>>>>>> Stashed changes
+
 
 // Admin Components
 import { AdminLayout } from './admin/admin-layout/admin-layout';
@@ -34,8 +32,7 @@ export const routes: Routes = [
   },
 
   {
-<<<<<<< Updated upstream
-=======
+
     path: 'register',
     component: Registration
   },
@@ -100,7 +97,6 @@ export const routes: Routes = [
   },
 
   {
->>>>>>> Stashed changes
     path: '**',
     redirectTo: ''
   }
