@@ -1,0 +1,116 @@
+
+<div class="dashboard">
+
+  <!-- WELCOME SECTION -->
+
+  <div class="welcome-section">
+
+    <div>
+      <h1>Hello, {{ studentName }}! 👋</h1>
+      <p>Here's what's happening with your academics today.</p>
+    </div>
+
+    <div class="welcome-icon">
+      🎓
+    </div>
+
+  </div>
+
+
+  <!-- STATISTICS CARDS -->
+
+  <div class="stats-grid">
+
+    <div class="stat-card" *ngFor="let stat of stats">
+
+      <div class="stat-top">
+
+        <div>
+          <p>{{ stat.title }}</p>
+          <h2>{{ stat.value }}</h2>
+        </div>
+
+        <div class="stat-icon" [ngClass]="stat.color">
+          {{ stat.icon }}
+        </div>
+
+      </div>
+
+      <p class="stat-description">
+        {{ stat.description }}
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <!-- LOWER SECTION -->
+
+  <div class="dashboard-grid">
+
+    <!-- ATTENDANCE -->
+
+    <div class="dashboard-card">
+
+      <div class="card-heading">
+        <h3>Subject Attendance</h3>
+        <span>📅</span>
+      </div>
+
+      <div class="subject-list">
+
+        <div class="subject" *ngFor="let subject of subjects">
+
+          <div class="subject-info">
+            <span>{{ subject.name }}</span>
+            <strong>{{ subject.percentage }}%</strong>
+          </div>
+
+          <div class="progress-bar">
+            <div
+              class="progress-fill"
+              [style.width.%]="subject.percentage">
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ANNOUNCEMENTS -->
+
+    <div class="dashboard-card">
+
+      <div class="card-heading">
+        <h3>Latest Announcements</h3>
+        <span>📢</span>
+      </div>
+
+      <div class="announcement-list">
+
+        <div
+          class="announcement"
+          *ngFor="let item of announcements">
+
+          <div class="announcement-dot"></div>
+
+          <div>
+            <h4>{{ item.title }}</h4>
+            <small>{{ item.date }}</small>
+            <p>{{ item.description }}</p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
