@@ -1,9 +1,7 @@
-
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-
 
 @Component({
   selector: 'app-login',
@@ -13,25 +11,20 @@ import { Router, RouterLink } from '@angular/router';
   styleUrl: './login.css'
 })
 export class Login {
-  constructor(private router: Router) { }
 
-<<<<<<< Updated upstream
-=======
-  constructor(private router: Router) { }
-
->>>>>>> Stashed changes
   selectedRole = '';
-
   username = '';
   password = '';
-
   showPassword = false;
 
   roles = [
+    { name: 'Super Admin', icon: '👑' },
     { name: 'Admin', icon: '🏛️' },
     { name: 'Faculty', icon: '👨‍🏫' },
     { name: 'Student', icon: '🎓' }
   ];
+
+  constructor(private router: Router) {}
 
   selectRole(role: string) {
     this.selectedRole = role;
@@ -44,13 +37,8 @@ export class Login {
   }
 
   login() {
-
     if (!this.selectedRole) {
-<<<<<<< Updated upstream
-      alert('Please select your role');
-=======
       alert('Please select your role first!');
->>>>>>> Stashed changes
       return;
     }
 
@@ -59,65 +47,39 @@ export class Login {
       return;
     }
 
-<<<<<<< Updated upstream
-    alert(this.selectedRole + ' Login Successful!');
+    const email = this.username.trim().toLowerCase();
 
-    if (this.selectedRole === 'Student') {
-=======
     // Admin Login
     if (this.selectedRole === 'Admin') {
-
-      if (
-        this.username.trim().toLowerCase() === 'admin@gmail.com' &&
-        this.password === 'admin@123'
-      ) {
+      if (email === 'admin@gmail.com' && this.password === 'admin@123') {
         alert('Admin Login Successful!');
         this.router.navigate(['/admin/dashboard']);
       } else {
         alert('Invalid Admin Email or Password!');
       }
-
       return;
     }
 
     // Faculty Login
     if (this.selectedRole === 'Faculty') {
-
-      if (
-        this.username.trim().toLowerCase() === 'faculty@gmail.com' &&
-        this.password === 'faculty@123'
-      ) {
+      if (email === 'faculty@gmail.com' && this.password === 'faculty@123') {
         alert('Faculty Login Successful!');
         this.router.navigate(['/faculty/dashboard']);
       } else {
         alert('Invalid Faculty Email or Password!');
       }
-
       return;
     }
 
     // Student Login
     if (this.selectedRole === 'Student') {
-
       alert('Student Login Successful!');
->>>>>>> Stashed changes
       this.router.navigate(['/student/dashboard']);
-    }
-
-<<<<<<< Updated upstream
-    else if (this.selectedRole === 'Faculty') {
-      this.router.navigate(['/faculty/dashboard']);
-    }
-
-    else if (this.selectedRole === 'Admin') {
-      this.router.navigate(['/admin/dashboard']);
-=======
-    // Super Admin
-    if (this.selectedRole === 'Super Admin') {
-      alert('Super Admin authentication is not implemented yet!');
       return;
->>>>>>> Stashed changes
     }
+
+    // Super Admin
+    alert('Super Admin authentication is not implemented yet!');
   }
 
   forgotPassword() {
@@ -127,5 +89,4 @@ export class Login {
   registerCollege() {
     alert('College Registration coming soon!');
   }
-
 }
