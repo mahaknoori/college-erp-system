@@ -1,0 +1,108 @@
+<div class="dashboard">
+
+    <!-- WELCOME SECTION -->
+
+    <div class="welcome-section">
+        <div>
+            <h1>Welcome back, {{ facultyName }}! 👋</h1>
+            <p>Here's what's happening with your classes today.</p>
+        </div>
+
+        <div class="date">
+            {{ today | date:'EEEE, dd MMMM yyyy' }}
+        </div>
+    </div>
+
+
+    <!-- STATISTICS CARDS -->
+
+    <div class="stats-container">
+
+        <div class="stat-card" *ngFor="let stat of stats">
+
+            <div class="stat-info">
+                <p>{{ stat.title }}</p>
+                <h2>{{ stat.value }}</h2>
+                <span>{{ stat.description }}</span>
+            </div>
+
+            <div class="stat-icon" [ngClass]="stat.color">
+                {{ stat.icon }}
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN DASHBOARD CONTENT -->
+
+    <div class="dashboard-grid">
+
+        <!-- TODAY'S CLASSES -->
+
+        <div class="content-card">
+
+            <div class="card-heading">
+                <h3>Today's Classes</h3>
+                <span>My Schedule</span>
+            </div>
+
+            <div class="class-item" *ngFor="let item of classes">
+
+                <div class="class-icon">📚</div>
+
+                <div class="class-details">
+                    <h4>{{ item.subject }}</h4>
+                    <p>{{ item.semester }}</p>
+                    <span>🕒 {{ item.time }}</span>
+                </div>
+
+                <div class="room">
+                    {{ item.room }}
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RECENT ACTIVITIES -->
+
+        <div class="content-card">
+
+            <div class="card-heading">
+                <h3>Recent Activities</h3>
+            </div>
+
+            <div class="activity-item" *ngFor="let activity of activities">
+                <div class="activity-dot"></div>
+                <p>{{ activity }}</p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ATTENDANCE OVERVIEW -->
+
+    <div class="content-card attendance-overview">
+
+        <div class="card-heading">
+            <h3>Attendance Overview</h3>
+            <span>Overall Performance</span>
+        </div>
+
+        <div class="attendance-bar">
+            <div class="attendance-progress"></div>
+        </div>
+
+        <div class="attendance-labels">
+            <span>Present: 92%</span>
+            <span>Absent: 8%</span>
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,229 @@
+<div class="marks-page">
+
+    <!-- PAGE HEADER -->
+
+    <div class="page-header">
+        <div>
+            <h1>Marks Management</h1>
+            <p>Enter and manage student examination marks.</p>
+        </div>
+    </div>
+
+
+    <!-- SUMMARY CARDS -->
+
+    <div class="summary-cards">
+
+        <div class="summary-card">
+            <div>
+                <p>Total Students</p>
+                <h2>{{ totalStudents }}</h2>
+            </div>
+            <div class="summary-icon blue">👨‍🎓</div>
+        </div>
+
+        <div class="summary-card">
+            <div>
+                <p>Marks Entered</p>
+                <h2>{{ enteredCount }}/{{ totalStudents }}</h2>
+            </div>
+            <div class="summary-icon purple">📝</div>
+        </div>
+
+        <div class="summary-card">
+            <div>
+                <p>Average Marks</p>
+                <h2>{{ averageMarks | number:'1.1-1' }}</h2>
+            </div>
+            <div class="summary-icon green">📊</div>
+        </div>
+
+        <div class="summary-card">
+            <div>
+                <p>Average Percentage</p>
+                <h2>{{ averagePercentage | number:'1.1-1' }}%</h2>
+            </div>
+            <div class="summary-icon orange">🏆</div>
+        </div>
+
+    </div>
+
+
+    <!-- EXAMINATION DETAILS -->
+
+    <div class="filter-card">
+
+        <h3>Examination Details</h3>
+
+        <div class="filter-grid">
+
+            <div class="form-group">
+                <label>Subject</label>
+
+                <select [(ngModel)]="selectedSubject" (ngModelChange)="updateMarks()">
+
+                    <option>Java Programming</option>
+                    <option>Database Management</option>
+                    <option>Web Development</option>
+                    <option>Operating Systems</option>
+
+                </select>
+            </div>
+
+
+            <div class="form-group">
+                <label>Semester</label>
+
+                <select [(ngModel)]="selectedSemester" (ngModelChange)="updateMarks()">
+
+                    <option>Semester 1</option>
+                    <option>Semester 2</option>
+                    <option>Semester 3</option>
+                    <option>Semester 4</option>
+                    <option>Semester 5</option>
+                    <option>Semester 6</option>
+                    <option>Semester 7</option>
+                    <option>Semester 8</option>
+
+                </select>
+            </div>
+
+
+            <div class="form-group">
+                <label>Examination Type</label>
+
+                <select [(ngModel)]="examType" (ngModelChange)="updateMarks()">
+
+                    <option>Internal Assessment</option>
+                    <option>Midterm Examination</option>
+                    <option>End Semester Examination</option>
+                    <option>Practical Examination</option>
+
+                </select>
+            </div>
+
+
+            <div class="form-group">
+                <label>Maximum Marks</label>
+
+                <input type="number" [(ngModel)]="maxMarks" min="1" (ngModelChange)="updateMarks()">
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- MARKS TABLE -->
+
+    <div class="table-card">
+
+        <div class="table-header">
+
+            <div>
+                <h3>Student Marks Entry</h3>
+                <p>Enter marks obtained by each student.</p>
+            </div>
+
+            <span class="student-count">
+                {{ totalStudents }} Students
+            </span>
+
+        </div>
+
+
+        <div class="table-responsive">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Enrollment No.</th>
+                        <th>Student Name</th>
+                        <th>Maximum Marks</th>
+                        <th>Obtained Marks</th>
+                        <th>Percentage</th>
+                        <th>Grade</th>
+                    </tr>
+                </thead>
+
+
+                <tbody>
+
+                    <tr *ngFor="let student of students">
+
+                        <td>{{ student.enrollment }}</td>
+
+                        <td class="student-name">
+                            {{ student.name }}
+                        </td>
+
+                        <td>{{ maxMarks }}</td>
+
+                        <td>
+
+                            <input class="marks-input" type="number" [(ngModel)]="student.marks" [min]="0"
+                                [max]="maxMarks" placeholder="Enter marks" (ngModelChange)="updateMarks()">
+
+                        </td>
+
+                        <td>
+                            <span *ngIf="student.marks !== null &&
+                           student.marks !== undefined &&
+                           maxMarks > 0">
+                                {{ (student.marks / maxMarks * 100) | number:'1.1-1' }}%
+                            </span>
+                            <span *ngIf="student.marks === null ||
+                           student.marks === undefined">
+                                -
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="grade-badge" [ngClass]="getGrade(student.marks).toLowerCase()">
+                                {{ getGrade(student.marks) }}
+                            </span>
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- TABLE FOOTER -->
+
+        <div class="table-footer">
+
+            <div>
+                <p>Maximum Marks: {{ maxMarks }}</p>
+                <p>Students with marks entered: {{ enteredCount }}/{{ totalStudents }}</p>
+            </div>
+
+            <button class="save-btn" (click)="saveMarks()">
+                Save Marks
+            </button>
+
+        </div>
+
+
+        <!-- VALIDATION MESSAGE -->
+
+        <div class="error-message" *ngIf="validationMessage">
+            ⚠ {{ validationMessage }}
+        </div>
+
+
+        <!-- SUCCESS MESSAGE -->
+
+        <div class="success-message" *ngIf="marksSaved">
+            ✓ Marks saved successfully! (Demo only – not yet stored in the database.)
+        </div>
+
+    </div>
+
+</div>
