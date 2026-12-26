@@ -8,19 +8,23 @@ import { Router, RouterLink } from '@angular/router';
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule],
   templateUrl: './login.html',
   styleUrl: './login.css'
 })
 export class Login {
-  constructor(private router: Router) { }
 
+<<<<<<< HEAD
 <<<<<<< Updated upstream
 =======
   constructor(private router: Router) { }
 
 >>>>>>> Stashed changes
   selectedRole = '';
+=======
+  constructor(private router: Router) {}
+  selectedRole = ' ';
+>>>>>>> 81147bf3602851a03e6ec12be75f622338105478
 
   username = '';
   password = '';
@@ -28,12 +32,13 @@ export class Login {
   showPassword = false;
 
   roles = [
+    { name: 'Super Admin', icon: '👑' },
     { name: 'Admin', icon: '🏛️' },
     { name: 'Faculty', icon: '👨‍🏫' },
     { name: 'Student', icon: '🎓' }
   ];
 
-  selectRole(role: string) {
+  selectRole(role: string) { 
     this.selectedRole = role;
     this.username = '';
     this.password = '';
@@ -44,6 +49,7 @@ export class Login {
   }
 
   login() {
+<<<<<<< HEAD
 
     if (!this.selectedRole) {
 <<<<<<< Updated upstream
@@ -54,6 +60,8 @@ export class Login {
       return;
     }
 
+=======
+>>>>>>> 81147bf3602851a03e6ec12be75f622338105478
     if (!this.username.trim() || !this.password) {
       alert('Please enter username and password');
       return;
@@ -62,8 +70,11 @@ export class Login {
 <<<<<<< Updated upstream
     alert(this.selectedRole + ' Login Successful!');
 
+<<<<<<< HEAD
     if (this.selectedRole === 'Student') {
 =======
+=======
+>>>>>>> 81147bf3602851a03e6ec12be75f622338105478
     // Admin Login
     if (this.selectedRole === 'Admin') {
 
@@ -71,6 +82,7 @@ export class Login {
         this.username.trim().toLowerCase() === 'admin@gmail.com' &&
         this.password === 'admin@123'
       ) {
+<<<<<<< HEAD
         alert('Admin Login Successful!');
         this.router.navigate(['/admin/dashboard']);
       } else {
@@ -106,9 +118,33 @@ export class Login {
 
 <<<<<<< Updated upstream
     else if (this.selectedRole === 'Faculty') {
-      this.router.navigate(['/faculty/dashboard']);
+=======
+
+        alert('Admin Login Successful!');
+
+        this.router.navigate(['/admin/dashboard']);
+
+      } else {
+
+        alert('Invalid Admin Email or Password!');
+
+      }
+
+      return;
     }
 
+    // Faculty Login
+    if (this.selectedRole === 'Faculty') {
+
+      alert('Faculty Login Successful!');
+
+>>>>>>> 81147bf3602851a03e6ec12be75f622338105478
+      this.router.navigate(['/faculty/dashboard']);
+
+      return;
+    }
+
+<<<<<<< HEAD
     else if (this.selectedRole === 'Admin') {
       this.router.navigate(['/admin/dashboard']);
 =======
@@ -117,7 +153,18 @@ export class Login {
       alert('Super Admin authentication is not implemented yet!');
       return;
 >>>>>>> Stashed changes
+=======
+    // Student Login
+    if (this.selectedRole === 'Student') {
+
+      alert('Student Login Successful!');
+
+      this.router.navigate(['/student/dashboard']);
+
+      return;
+>>>>>>> 81147bf3602851a03e6ec12be75f622338105478
     }
+
   }
 
   forgotPassword() {
@@ -127,5 +174,4 @@ export class Login {
   registerCollege() {
     alert('College Registration coming soon!');
   }
-
 }

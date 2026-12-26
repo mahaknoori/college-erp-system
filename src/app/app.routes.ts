@@ -1,6 +1,10 @@
+
 import { Routes } from '@angular/router';
+
 import { Login } from './login/login';
 import { Registration } from './registration/registration';
+
+// Student Components
 import { StudentLayout } from './student/student-layout/student-layout';
 import { Dashboard } from './student/dashboard/dashboard';
 import { Profile } from './student/profile/profile';
@@ -8,8 +12,11 @@ import { Attendance } from './student/attendance/attendance';
 import { Fees } from './student/fees/fees';
 import { Results } from './student/results/results';
 
+<<<<<<< HEAD
 <<<<<<< Updated upstream
 =======
+=======
+>>>>>>> 81147bf3602851a03e6ec12be75f622338105478
 
 // Admin Components
 import { AdminLayout } from './admin/admin-layout/admin-layout';
@@ -17,6 +24,7 @@ import { Dashboard as AdminDashboard } from './admin/dashboard/dashboard';
 import { Attendance as AdminAttendance } from './admin/attendance/attendance';
 import { Marks } from './admin/marks/marks';
 
+<<<<<<< HEAD
 // Faculty Components
 import { FacultyLayout } from './faculty/faculty-layout/faculty-layout';
 import { Dashboard as FacultyDashboard } from './faculty/dashboard/dashboard';
@@ -24,21 +32,27 @@ import { Attendance as FacultyAttendance } from './faculty/attendance/attendance
 import { Marks as FacultyMarks } from './faculty/marks/marks';
 
 >>>>>>> Stashed changes
+=======
+>>>>>>> 81147bf3602851a03e6ec12be75f622338105478
 export const routes: Routes = [
+
   {
     path: '',
     component: Login
   },
+
   {
     path: 'login',
     component: Login
   },
+
   {
+
     path: 'register',
     component: Registration
   },
 
-
+  // Student Routes
   {
     path: 'student',
     component: StudentLayout,
@@ -71,8 +85,11 @@ export const routes: Routes = [
     ]
   },
 
+<<<<<<< HEAD
 <<<<<<< Updated upstream
 =======
+=======
+>>>>>>> 81147bf3602851a03e6ec12be75f622338105478
   // Admin Routes
   {
     path: 'admin',
@@ -95,6 +112,7 @@ export const routes: Routes = [
         path: 'marks',
         component: Marks
       }
+<<<<<<< HEAD
 
     ]
   },
@@ -124,8 +142,15 @@ export const routes: Routes = [
   },
 
 >>>>>>> Stashed changes
+=======
+      
+    ]
+  },
+
+>>>>>>> 81147bf3602851a03e6ec12be75f622338105478
   {
     path: '**',
     redirectTo: ''
   }
+
 ];

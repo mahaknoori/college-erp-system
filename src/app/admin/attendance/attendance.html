@@ -1,0 +1,160 @@
+
+<div class="attendance-page">
+
+  <!-- PAGE TITLE -->
+
+  <div class="page-heading">
+    <div>
+      <h2>Attendance Management</h2>
+      <p>Monitor and manage student attendance records.</p>
+    </div>
+  </div>
+
+  <!-- STATISTICS CARDS -->
+
+  <div class="stats-container">
+
+    <div class="stat-card">
+      <div class="stat-icon blue">👨‍🎓</div>
+      <div>
+        <p>Total Students</p>
+        <h2>{{ totalStudents }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon green">✅</div>
+      <div>
+        <p>Average Attendance</p>
+        <h2>{{ averageAttendance }}%</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon purple">📅</div>
+      <div>
+        <p>Good Attendance</p>
+        <h2>{{ presentStudents }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon red">⚠️</div>
+      <div>
+        <p>Low Attendance</p>
+        <h2>{{ lowAttendance }}</h2>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ATTENDANCE TABLE -->
+
+  <div class="attendance-card">
+
+    <div class="table-heading">
+      <div>
+        <h3>Student Attendance Records</h3>
+        <p>View student-wise attendance details.</p>
+      </div>
+    </div>
+
+    <!-- SEARCH AND FILTER -->
+
+    <div class="filter-section">
+
+      <input
+        type="text"
+        placeholder="Search by name or roll number..."
+        [(ngModel)]="searchText">
+
+      <select [(ngModel)]="selectedCourse">
+        <option value="All">All Courses</option>
+        <option value="B.Tech">B.Tech</option>
+        <option value="BCA">BCA</option>
+        <option value="BBA">BBA</option>
+      </select>
+
+    </div>
+
+    <!-- TABLE -->
+
+    <div class="table-responsive">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Roll No.</th>
+            <th>Student Name</th>
+            <th>Course</th>
+            <th>Semester</th>
+            <th>Total Classes</th>
+            <th>Present</th>
+            <th>Absent</th>
+            <th>Attendance %</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let student of filteredAttendance">
+
+            <td>{{ student.rollNo }}</td>
+
+            <td class="student-name">
+              {{ student.name }}
+            </td>
+
+            <td>{{ student.course }}</td>
+
+            <td>{{ student.semester }}</td>
+
+            <td>{{ student.totalClasses }}</td>
+
+            <td class="present">
+              {{ student.present }}
+            </td>
+
+            <td class="absent">
+              {{ student.absent }}
+            </td>
+
+            <td>
+              <strong>
+                {{ (student.present / student.totalClasses * 100) | number:'1.0-0' }}%
+              </strong>
+            </td>
+
+            <td>
+              <span
+                class="status"
+                [ngClass]="(student.present / student.totalClasses * 100) >= 75 ? 'good' : 'low'">
+
+                {{ (student.present / student.totalClasses * 100) >= 75 ? 'Good' : 'Low' }}
+
+              </span>
+            </td>
+
+          </tr>
+
+          <tr *ngIf="filteredAttendance.length === 0">
+            <td colspan="9" class="no-data">
+              No attendance records found.
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <div class="table-footer">
+      Showing {{ filteredAttendance.length }} of {{ totalStudents }} students
+    </div>
+
+  </div>
+
+</div>
