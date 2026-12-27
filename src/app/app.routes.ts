@@ -2,8 +2,6 @@ import { Routes } from '@angular/router';
 import { Login } from './login/login';
 import { Registration } from './registration/registration';
 
-<<<<<<< Updated upstream
-=======
 // SuperAdmin Components
 import { SuperAdminLayout } from './super-admin/super-admin-layout/super-admin-layout';
 import { Dashboard as SuperAdminDashboard } from './super-admin/dashboard/dashboard';
@@ -32,7 +30,6 @@ import { Dashboard as FacultyDashboard } from './faculty/dashboard/dashboard';
 import { Attendance as FacultyAttendance } from './faculty/attendance/attendance';
 import { Marks as FacultyMarks } from './faculty/marks/marks';
 
->>>>>>> Stashed changes
 export const routes: Routes = [
   {
     path: '',
@@ -42,76 +39,36 @@ export const routes: Routes = [
     path: 'login',
     component: Login
   },
-    {
+  {
     path: 'register',
     component: Registration
   },
-<<<<<<< Updated upstream
-=======
 
   // Superadmin Routes
   {
-  path: 'super-admin',
-  component: SuperAdminLayout,
-  children: [
-    {
-      path: '',
-      redirectTo: 'dashboard',
-      pathMatch: 'full'
-    },
-    {
-      path: 'dashboard',
-      component: SuperAdminDashboard
-    },
-    {
-      path: 'admins',
-      component: Admins
-    },
-    {
-      path: 'departments',
-      component: Departments
-    },
-    {
-      path: 'reports',
-      component: Reports
-    },
-    {
-      path: 'settings',
-      component: Settings
-    }
-  ]
-},
+    path: 'super-admin',
+    component: SuperAdminLayout,
+    children: [
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+      { path: 'dashboard', component: SuperAdminDashboard },
+      { path: 'admins', component: Admins },
+      { path: 'departments', component: Departments },
+      { path: 'reports', component: Reports },
+      { path: 'settings', component: Settings }
+    ]
+  },
 
   // Student Routes
-{
+  {
     path: 'student',
     component: StudentLayout,
     children: [
-      {
-        path: '',
-        redirectTo: 'dashboard',
-        pathMatch: 'full'
-      },
-      {
-        path: 'dashboard',
-        component: Dashboard
-      },
-      {
-        path: 'profile',
-        component: Profile
-      },
-      {
-        path: 'attendance',
-        component: Attendance
-      },
-      {
-        path: 'fees',
-        component: Fees
-      },
-      {
-        path: 'results',
-        component: Results
-      }
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+      { path: 'dashboard', component: Dashboard },
+      { path: 'profile', component: Profile },
+      { path: 'attendance', component: Attendance },
+      { path: 'fees', component: Fees },
+      { path: 'results', component: Results }
     ]
   },
 
@@ -120,23 +77,10 @@ export const routes: Routes = [
     path: 'admin',
     component: AdminLayout,
     children: [
-      {
-        path: '',
-        redirectTo: 'dashboard',
-        pathMatch: 'full'
-      },
-      {
-        path: 'dashboard',
-        component: AdminDashboard
-      },
-      {
-        path: 'attendance',
-        component: AdminAttendance
-      },
-      {
-        path: 'marks',
-        component: Marks
-      }
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+      { path: 'dashboard', component: AdminDashboard },
+      { path: 'attendance', component: AdminAttendance },
+      { path: 'marks', component: Marks }
     ]
   },
 
@@ -145,28 +89,14 @@ export const routes: Routes = [
     path: 'faculty',
     component: FacultyLayout,
     children: [
-      {
-        path: '',
-        redirectTo: 'dashboard',
-        pathMatch: 'full'
-      },
-      {
-        path: 'dashboard',
-        component: FacultyDashboard
-      },
-      {
-        path: 'attendance',
-        component: FacultyAttendance
-      },
-      {
-        path: 'marks',
-        component: FacultyMarks
-      }
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+      { path: 'dashboard', component: FacultyDashboard },
+      { path: 'attendance', component: FacultyAttendance },
+      { path: 'marks', component: FacultyMarks }
     ]
   },
 
   // Invalid Routes
->>>>>>> Stashed changes
   {
     path: '**',
     redirectTo: ''
