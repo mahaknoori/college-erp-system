@@ -1,0 +1,63 @@
+
+<div class="portal-page">
+
+  <div class="page-heading">
+    <div>
+      <h1>My Profile</h1>
+      <p>View your student account information.</p>
+    </div>
+    <span class="page-heading-icon">👤</span>
+  </div>
+
+  <div class="profile-banner">
+    <div class="profile-avatar">👩‍🎓</div>
+
+    <div>
+      <h2>{{ student.name }}</h2>
+      <p>{{ student.course }}</p>
+      <span class="status-active">{{ student.status }}</span>
+    </div>
+  </div>
+
+  <div class="content-card">
+
+    <h3>Student Information</h3>
+
+    <div class="info-grid">
+
+      <div class="info-item">
+        <label>Enrollment Number</label>
+        <p>{{ student.enrollment }}</p>
+      </div>
+
+      <div class="info-item">
+        <label>Email Address</label>
+        <p>{{ student.email }}</p>
+      </div>
+
+      <div class="info-item">
+        <label>Course</label>
+        <p>{{ student.course }}</p>
+      </div>
+
+      <div class="info-item">
+        <label>Branch</label>
+        <p>{{ student.branch }}</p>
+      </div>
+
+      <div class="info-item">
+        <label>Current Semester</label>
+        <p>{{ student.semester }}</p>
+      </div>
+
+      <div class="info-item">
+        <label>Account Status</label>
+        <p>{{ student.status }}</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
