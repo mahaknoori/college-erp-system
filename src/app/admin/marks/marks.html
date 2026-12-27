@@ -1,0 +1,170 @@
+<div class="marks-page">
+
+  <!-- PAGE HEADING -->
+
+  <div class="page-heading">
+    <div>
+      <h2>Marks Management</h2>
+      <p>Manage and monitor student examination results.</p>
+    </div>
+  </div>
+
+  <!-- STATISTICS CARDS -->
+
+  <div class="stats-container">
+
+    <div class="stat-card">
+      <div class="stat-icon blue">👨‍🎓</div>
+      <div>
+        <p>Total Students</p>
+        <h2>{{ totalStudents }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon green">📈</div>
+      <div>
+        <p>Average Percentage</p>
+        <h2>{{ averagePercentage }}%</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon purple">✅</div>
+      <div>
+        <p>Passed Students</p>
+        <h2>{{ passedStudents }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon red">❌</div>
+      <div>
+        <p>Failed Students</p>
+        <h2>{{ failedStudents }}</h2>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MARKS TABLE -->
+
+  <div class="marks-card">
+
+    <div class="table-heading">
+      <div>
+        <h3>Student Examination Records</h3>
+        <p>View subject-wise marks and student grades.</p>
+      </div>
+    </div>
+
+    <!-- SEARCH AND FILTER -->
+
+    <div class="filter-section">
+
+      <input
+        type="text"
+        placeholder="Search by name or roll number..."
+        [(ngModel)]="searchText">
+
+      <select [(ngModel)]="selectedCourse">
+        <option value="All">All Courses</option>
+        <option value="B.Tech">B.Tech</option>
+        <option value="BCA">BCA</option>
+        <option value="BBA">BBA</option>
+      </select>
+
+      <select [(ngModel)]="selectedSemester">
+        <option value="All">All Semesters</option>
+        <option value="2nd">2nd Semester</option>
+        <option value="4th">4th Semester</option>
+        <option value="6th">6th Semester</option>
+      </select>
+
+    </div>
+
+    <!-- TABLE -->
+
+    <div class="table-responsive">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Roll No.</th>
+            <th>Student Name</th>
+            <th>Course</th>
+            <th>Semester</th>
+            <th>Java</th>
+            <th>DBMS</th>
+            <th>OS</th>
+            <th>Networking</th>
+            <th>Total</th>
+            <th>Percentage</th>
+            <th>Grade</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let student of filteredMarks">
+
+            <td>{{ student.rollNo }}</td>
+
+            <td class="student-name">
+              {{ student.name }}
+            </td>
+
+            <td>{{ student.course }}</td>
+
+            <td>{{ student.semester }}</td>
+
+            <td>{{ student.java }}</td>
+
+            <td>{{ student.dbms }}</td>
+
+            <td>{{ student.operatingSystem }}</td>
+
+            <td>{{ student.networking }}</td>
+
+            <td class="total-marks">
+              {{ getTotal(student) }}/400
+            </td>
+
+            <td>
+              <strong>
+                {{ getPercentage(student) | number:'1.0-2' }}%
+              </strong>
+            </td>
+
+            <td>
+              <span
+                class="grade"
+                [ngClass]="getGrade(student) === 'F' ? 'fail' : 'pass'">
+
+                {{ getGrade(student) }}
+
+              </span>
+            </td>
+
+          </tr>
+
+          <tr *ngIf="filteredMarks.length === 0">
+            <td colspan="11" class="no-data">
+              No student records found.
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <div class="table-footer">
+      Showing {{ filteredMarks.length }} of {{ totalStudents }} students
+    </div>
+
+  </div>
+
+</div>

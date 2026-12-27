@@ -1,0 +1,191 @@
+<div class="attendance-page">
+
+    <!-- PAGE HEADER -->
+
+    <div class="page-header">
+        <div>
+            <h1>Attendance Management</h1>
+            <p>Mark and manage student attendance.</p>
+        </div>
+
+        <button class="mark-all-btn" (click)="markAllPresent()">
+            ✓ Mark All Present
+        </button>
+    </div>
+
+
+    <!-- SUMMARY CARDS -->
+
+    <div class="summary-cards">
+
+        <div class="summary-card">
+            <div>
+                <p>Total Students</p>
+                <h2>{{ students.length }}</h2>
+            </div>
+            <div class="summary-icon blue">👨‍🎓</div>
+        </div>
+
+        <div class="summary-card">
+            <div>
+                <p>Present</p>
+                <h2>{{ presentCount }}</h2>
+            </div>
+            <div class="summary-icon green">✓</div>
+        </div>
+
+        <div class="summary-card">
+            <div>
+                <p>Absent</p>
+                <h2>{{ absentCount }}</h2>
+            </div>
+            <div class="summary-icon red">✕</div>
+        </div>
+
+        <div class="summary-card">
+            <div>
+                <p>Late</p>
+                <h2>{{ lateCount }}</h2>
+            </div>
+            <div class="summary-icon orange">◷</div>
+        </div>
+
+    </div>
+
+
+    <!-- CLASS SELECTION -->
+
+    <div class="filter-card">
+
+        <h3>Class Information</h3>
+
+        <div class="filter-grid">
+
+            <div class="form-group">
+                <label>Subject</label>
+
+                <select [(ngModel)]="selectedSubject" (ngModelChange)="updateAttendance()">
+
+                    <option>Java Programming</option>
+                    <option>Database Management</option>
+                    <option>Web Development</option>
+                    <option>Operating Systems</option>
+
+                </select>
+            </div>
+
+
+            <div class="form-group">
+                <label>Semester</label>
+
+                <select [(ngModel)]="selectedSemester" (ngModelChange)="updateAttendance()">
+
+                    <option>Semester 1</option>
+                    <option>Semester 2</option>
+                    <option>Semester 3</option>
+                    <option>Semester 4</option>
+                    <option>Semester 5</option>
+                    <option>Semester 6</option>
+                    <option>Semester 7</option>
+                    <option>Semester 8</option>
+
+                </select>
+            </div>
+
+
+            <div class="form-group">
+                <label>Attendance Date</label>
+
+                <input type="date" [(ngModel)]="selectedDate" (ngModelChange)="updateAttendance()">
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- STUDENT TABLE -->
+
+    <div class="table-card">
+
+        <div class="table-header">
+            <div>
+                <h3>Student Attendance</h3>
+                <p>Update the attendance status of each student.</p>
+            </div>
+
+            <span class="student-count">
+                {{ students.length }} Students
+            </span>
+        </div>
+
+
+        <div class="table-responsive">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Enrollment No.</th>
+                        <th>Student Name</th>
+                        <th>Attendance Status</th>
+                    </tr>
+                </thead>
+
+
+                <tbody>
+
+                    <tr *ngFor="let student of students">
+
+                        <td>{{ student.enrollment }}</td>
+
+                        <td class="student-name">
+                            {{ student.name }}
+                        </td>
+
+                        <td>
+
+                            <select class="status-select" [ngClass]="student.status.toLowerCase()"
+                                [(ngModel)]="student.status" (ngModelChange)="updateAttendance()">
+
+                                <option value="Present">Present</option>
+                                <option value="Absent">Absent</option>
+                                <option value="Late">Late</option>
+
+                            </select>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- SAVE BUTTON -->
+
+        <div class="table-footer">
+
+            <p>
+                Present: {{ presentCount }} |
+                Absent: {{ absentCount }} |
+                Late: {{ lateCount }}
+            </p>
+
+            <button class="save-btn" (click)="saveAttendance()">
+                Save Attendance
+            </button>
+
+        </div>
+
+        <div class="success-message" *ngIf="attendanceSaved">
+            ✓ Attendance saved successfully! (Demo only – not yet stored in the database.)
+        </div>
+
+    </div>
+
+</div>

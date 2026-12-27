@@ -1,0 +1,208 @@
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* WELCOME */
+
+.welcome-section {
+  background: linear-gradient(120deg, #1c3c70, #3478f6);
+  padding: 30px;
+  border-radius: 15px;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.welcome-section h1 {
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.welcome-section p {
+  color: #dce9ff;
+  font-size: 14px;
+}
+
+.welcome-icon {
+  font-size: 55px;
+}
+
+/* STATISTICS */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.stat-card {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  border: 1px solid #edf0f5;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.03);
+}
+
+.stat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stat-card h2 {
+  color: #172b4d;
+  font-size: 25px;
+  margin-top: 12px;
+}
+
+.stat-card p {
+  color: #7b8799;
+  font-size: 13px;
+}
+
+.stat-description {
+  margin-top: 18px;
+  font-size: 11px !important;
+}
+
+.stat-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  font-size: 20px;
+}
+
+.blue {
+  background: #e5efff;
+}
+
+.green {
+  background: #e1f8ed;
+}
+
+.orange {
+  background: #fff0df;
+}
+
+.purple {
+  background: #f0e9ff;
+}
+
+/* LOWER DASHBOARD */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.dashboard-card {
+  background: white;
+  border-radius: 12px;
+  padding: 23px;
+  border: 1px solid #edf0f5;
+}
+
+.card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.card-heading h3 {
+  color: #172b4d;
+  font-size: 17px;
+}
+
+.subject {
+  margin-bottom: 23px;
+}
+
+.subject-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: #536179;
+}
+
+.subject-info strong {
+  color: #3478f6;
+}
+
+.progress-bar {
+  height: 8px;
+  background: #edf1f7;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #3478f6;
+  border-radius: 20px;
+}
+
+/* ANNOUNCEMENTS */
+
+.announcement {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.announcement-dot {
+  width: 10px;
+  height: 10px;
+  background: #3478f6;
+  border-radius: 50%;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+.announcement h4 {
+  color: #172b4d;
+  font-size: 14px;
+}
+
+.announcement small {
+  color: #3478f6;
+  font-size: 11px;
+}
+
+.announcement p {
+  color: #8995a8;
+  font-size: 12px;
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .stats-grid,
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome-section h1 {
+    font-size: 19px;
+  }
+
+  .welcome-icon {
+    font-size: 35px;
+  }
+}

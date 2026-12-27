@@ -1,0 +1,95 @@
+
+<div class="portal-page">
+
+  <div class="page-heading">
+    <div>
+      <h1>Fee Details</h1>
+      <p>View your semester fees and payment history.</p>
+    </div>
+    <span class="page-heading-icon">💳</span>
+  </div>
+
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <div class="stat-icon">💰</div>
+      <p>Total Fees</p>
+      <h2>₹{{ feeDetails.total | number }}</h2>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">✅</div>
+      <p>Paid Amount</p>
+      <h2>₹{{ feeDetails.paid | number }}</h2>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">⏳</div>
+      <p>Pending Amount</p>
+      <h2>₹{{ feeDetails.pending | number }}</h2>
+    </div>
+
+  </div>
+
+  <div class="content-card">
+
+    <h3>Payment Summary</h3>
+
+    <div class="payment-progress">
+      <div class="payment-progress-fill"
+        [style.width.%]="feeDetails.paid / feeDetails.total * 100">
+      </div>
+    </div>
+
+    <p>
+      {{ feeDetails.paid / feeDetails.total * 100 }}%
+      of your total fees have been paid.
+    </p>
+
+  </div>
+
+  <div class="content-card">
+
+    <h3>Payment History</h3>
+
+    <div class="table-wrapper">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Receipt ID</th>
+            <th>Date</th>
+            <th>Description</th>
+            <th>Amount</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let payment of payments">
+
+            <td>{{ payment.receipt }}</td>
+            <td>{{ payment.date }}</td>
+            <td>{{ payment.description }}</td>
+            <td>₹{{ payment.amount | number }}</td>
+
+            <td>
+              <span class="status-active">
+                {{ payment.status }}
+              </span>
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
+

@@ -1,0 +1,297 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.student-container {
+  display: flex;
+  min-height: 100vh;
+  background: #f4f7fc;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 260px;
+  min-height: 100vh;
+  background: #14213d;
+  color: white;
+  padding: 25px 18px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+/* BRAND */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 10px 30px;
+}
+
+.brand-icon {
+  font-size: 30px;
+}
+
+.brand-name {
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.brand-name span {
+  color: #58a6ff;
+}
+
+/* STUDENT INFO */
+
+.student-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 10px;
+  background: #203354;
+  border-radius: 12px;
+  margin-bottom: 35px;
+}
+
+.student-avatar {
+  width: 42px;
+  height: 42px;
+  background: #e0edff;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+}
+
+.student-info h3 {
+  font-size: 13px;
+}
+
+.student-info p {
+  color: #b8c6dc;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+/* MENU */
+
+.menu-heading {
+  color: #91a4c2;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  padding: 0 12px;
+  margin-bottom: 15px;
+}
+
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 15px;
+  color: #d2dced;
+  text-decoration: none;
+  border-radius: 9px;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.menu-item:hover {
+  background: #203b63;
+  color: white;
+}
+
+.menu-item.active {
+  background: #3478f6;
+  color: white;
+}
+
+.menu-icon {
+  font-size: 18px;
+}
+
+/* SIDEBAR FOOTER */
+
+.sidebar-footer {
+  margin-top: auto;
+  text-align: center;
+}
+
+.logout-btn {
+  width: 100%;
+  padding: 13px;
+  background: #203354;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 14px;
+  text-align: left;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.logout-btn:hover {
+  background: #354d72;
+}
+
+.sidebar-footer p {
+  color: #91a4c2;
+  font-size: 11px;
+  margin-top: 20px;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+}
+
+/* HEADER */
+
+.top-header {
+  height: 95px;
+  background: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 35px;
+  border-bottom: 1px solid #e8edf5;
+}
+
+.header-title h2 {
+  color: #14213d;
+  font-size: 21px;
+}
+
+.header-title p {
+  color: #8995a8;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.notification-btn {
+  background: #f2f5fa;
+  border: none;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  font-size: 18px;
+  cursor: pointer;
+  position: relative;
+}
+
+.notification-dot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  background: #f04438;
+  border-radius: 50%;
+}
+
+.header-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-avatar {
+  width: 42px;
+  height: 42px;
+  background: #e0edff;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 22px;
+}
+
+.header-profile h4 {
+  font-size: 13px;
+  color: #14213d;
+}
+
+.header-profile p {
+  color: #8995a8;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+/* PAGE CONTENT */
+
+.page-content {
+  padding: 30px 35px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+  .sidebar {
+    width: 75px;
+    padding: 20px 10px;
+  }
+
+  .brand-name,
+  .student-info > div:last-child,
+  .menu-heading,
+  .menu-item span:last-child,
+  .logout-btn,
+  .sidebar-footer p {
+    display: none;
+  }
+
+  .brand {
+    justify-content: center;
+    padding: 5px 0 30px;
+  }
+
+  .student-info {
+    justify-content: center;
+    padding: 10px 0;
+  }
+
+  .menu-item {
+    justify-content: center;
+    padding: 14px 5px;
+  }
+
+  .logout-btn {
+    display: block;
+    text-align: center;
+  }
+
+  .top-header {
+    padding: 0 15px;
+  }
+
+  .page-content {
+    padding: 20px 15px;
+  }
+
+  .header-profile h4,
+  .header-profile p {
+    display: none;
+  }
+}

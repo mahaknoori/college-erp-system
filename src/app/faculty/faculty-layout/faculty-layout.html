@@ -1,0 +1,81 @@
+<div class="faculty-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">C</div>
+            <div>
+                <h2>College ERP</h2>
+                <span>FACULTY PORTAL</span>
+            </div>
+        </div>
+
+        <div class="menu-section">
+            <p class="menu-heading">MAIN MENU</p>
+
+            <nav class="menu">
+
+                <a routerLink="/faculty/dashboard" routerLinkActive="active" class="menu-item">
+                    <span>▦</span>
+                    Dashboard
+                </a>
+
+                <a routerLink="/faculty/attendance" routerLinkActive="active" class="menu-item">
+                    <span>◷</span>
+                    Attendance
+                </a>
+
+                <a routerLink="/faculty/marks" routerLinkActive="active" class="menu-item">
+                    <span>▤</span>
+                    Marks
+                </a>
+
+            </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="faculty-avatar">F</div>
+            <div>
+                <h4>{{ facultyName }}</h4>
+                <p>Faculty Account</p>
+            </div>
+        </div>
+        <!-- LOGOUT BUTTON -->
+        <div class="sidebar-logout">
+            <button (click)="logout()">
+                <span>🚪</span>
+                Logout
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP NAVBAR -->
+        <header class="topbar">
+
+            <div>
+                <h3>Faculty Portal</h3>
+                <p>Manage your academic activities</p>
+            </div>
+
+            <div class="topbar-right">
+                <button class="notification-btn">♧</button>
+                <div class="profile-circle">F</div>
+            </div>
+
+        </header>
+
+
+        <!-- ROUTER CONTENT -->
+        <section class="page-content">
+            <router-outlet></router-outlet>
+        </section>
+
+    </main>
+
+</div>
