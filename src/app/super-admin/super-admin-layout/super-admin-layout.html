@@ -1,0 +1,76 @@
+<div class="super-admin-container">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" [class.closed]="!sidebarOpen">
+
+    <div class="logo">
+      <span class="logo-icon">🎓</span>
+      <h2 *ngIf="sidebarOpen">College ERP</h2>
+    </div>
+
+    <div class="admin-info">
+      <div class="admin-avatar">👑</div>
+      <div *ngIf="sidebarOpen">
+        <h4>Super Admin</h4>
+        <p>System Administrator</p>
+      </div>
+    </div>
+
+    <!-- Sidebar Menu -->
+    <nav class="menu">
+
+      <a routerLink="/super-admin/dashboard" routerLinkActive="active">
+        <span>📊</span>
+        <span *ngIf="sidebarOpen">Dashboard</span>
+      </a>
+
+      <a routerLink="/super-admin/admins" routerLinkActive="active">
+        <span>👥</span>
+        <span *ngIf="sidebarOpen">Admin Management</span>
+      </a>
+
+      <a routerLink="/super-admin/departments" routerLinkActive="active">
+        <span>🏢</span>
+        <span *ngIf="sidebarOpen">Departments</span>
+      </a>
+
+      <a routerLink="/super-admin/reports" routerLinkActive="active">
+        <span>📈</span>
+        <span *ngIf="sidebarOpen">Reports</span>
+      </a>
+
+      <a routerLink="/super-admin/settings" routerLinkActive="active">
+        <span>⚙️</span>
+        <span *ngIf="sidebarOpen">Settings</span>
+      </a>
+
+    </nav>
+
+    <button class="logout-btn" (click)="logout()">
+      🚪 <span *ngIf="sidebarOpen">Logout</span>
+    </button>
+
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <header class="topbar">
+      <button class="toggle-btn" (click)="toggleSidebar()">☰</button>
+
+      <h3>Super Admin Panel</h3>
+
+      <div class="top-profile">
+        <span>👑</span>
+        <span>Super Admin</span>
+      </div>
+    </header>
+
+    <!-- Component Pages Load Here -->
+    <section class="page-content">
+      <router-outlet></router-outlet>
+    </section>
+
+  </main>
+
+</div>

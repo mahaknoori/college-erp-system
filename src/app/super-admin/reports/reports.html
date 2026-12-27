@@ -1,0 +1,116 @@
+<div class="reports-container">
+
+  <!-- Header -->
+  <div class="page-header">
+    <div>
+      <h2>Reports Management</h2>
+      <p>View and download college reports</p>
+    </div>
+
+    <button class="download-all-btn" (click)="downloadAllReports()">
+      ⬇ Download All Reports
+    </button>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="report-cards">
+
+    <div class="report-card">
+      <div class="card-icon blue">🎓</div>
+      <div>
+        <h4>Total Students</h4>
+        <h2>1,250</h2>
+      </div>
+    </div>
+
+    <div class="report-card">
+      <div class="card-icon green">👨‍🏫</div>
+      <div>
+        <h4>Total Faculty</h4>
+        <h2>85</h2>
+      </div>
+    </div>
+
+    <div class="report-card">
+      <div class="card-icon orange">👥</div>
+      <div>
+        <h4>Total Admins</h4>
+        <h2>8</h2>
+      </div>
+    </div>
+
+    <div class="report-card">
+      <div class="card-icon purple">🏢</div>
+      <div>
+        <h4>Departments</h4>
+        <h2>12</h2>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Filter -->
+  <div class="filter-section">
+    <h3>All Reports</h3>
+
+    <select [(ngModel)]="selectedReport">
+      <option value="All">All Reports</option>
+      <option value="Students">Student Reports</option>
+      <option value="Faculty">Faculty Reports</option>
+      <option value="Admins">Admin Reports</option>
+      <option value="Departments">Department Reports</option>
+    </select>
+  </div>
+
+  <!-- Reports Table -->
+  <div class="table-container">
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Report Name</th>
+          <th>Category</th>
+          <th>Total Records</th>
+          <th>Generated Date</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let report of filteredReports">
+          <td>{{ report.id }}</td>
+          <td>{{ report.title }}</td>
+          <td>{{ report.category }}</td>
+          <td>{{ report.total }}</td>
+          <td>{{ report.date }}</td>
+
+          <td>
+            <span class="status">
+              {{ report.status }}
+            </span>
+          </td>
+
+          <td>
+            <button
+              class="download-btn"
+              (click)="downloadCSV(report)">
+              ⬇ Download
+            </button>
+          </td>
+        </tr>
+
+        <tr *ngIf="filteredReports.length === 0">
+          <td colspan="7" class="no-data">
+            No Reports Found
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+
+  </div>
+
+</div>

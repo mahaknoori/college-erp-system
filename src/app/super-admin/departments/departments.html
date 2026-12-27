@@ -1,0 +1,162 @@
+<div class="departments-container">
+
+  <!-- Header -->
+  <div class="page-header">
+    <div>
+      <h2>Department Management</h2>
+      <p>Manage all college departments</p>
+    </div>
+
+    <button class="add-btn" (click)="openAddForm()">
+      + Add Department
+    </button>
+  </div>
+
+  <!-- Search -->
+  <div class="search-box">
+    <input
+      type="text"
+      placeholder="Search department by name or code..."
+      [(ngModel)]="searchText">
+  </div>
+
+  <!-- Department Table -->
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Department Name</th>
+          <th>Code</th>
+          <th>Head of Department</th>
+          <th>Description</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let department of filteredDepartments">
+
+          <td>{{ department.id }}</td>
+          <td>{{ department.name }}</td>
+          <td>{{ department.code }}</td>
+          <td>{{ department.hod }}</td>
+          <td>{{ department.description }}</td>
+
+          <td>
+            <span class="status"
+              [class.active]="department.status === 'Active'"
+              [class.inactive]="department.status === 'Inactive'">
+              {{ department.status }}
+            </span>
+          </td>
+
+          <td class="actions">
+            <button
+              class="edit-btn"
+              (click)="editDepartment(department)">
+              Edit
+            </button>
+
+            <button
+              class="delete-btn"
+              (click)="deleteDepartment(department.id)">
+              Delete
+            </button>
+          </td>
+
+        </tr>
+
+        <tr *ngIf="filteredDepartments.length === 0">
+          <td colspan="7" class="no-data">
+            No Department Found
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Add / Edit Modal -->
+  <div class="modal-overlay" *ngIf="showForm">
+
+    <div class="modal">
+
+      <div class="modal-header">
+        <h3>
+          {{ isEditMode ? 'Edit Department' : 'Add Department' }}
+        </h3>
+
+        <button class="close-btn" (click)="closeForm()">×</button>
+      </div>
+
+      <form (ngSubmit)="saveDepartment()" #departmentRef="ngForm">
+
+        <label>Department Name *</label>
+        <input
+          type="text"
+          name="name"
+          [(ngModel)]="departmentForm.name"
+          required
+          placeholder="Enter department name">
+
+        <label>Department Code *</label>
+        <input
+          type="text"
+          name="code"
+          [(ngModel)]="departmentForm.code"
+          required
+          placeholder="Example: CSE">
+
+        <label>Head of Department *</label>
+        <input
+          type="text"
+          name="hod"
+          [(ngModel)]="departmentForm.hod"
+          required
+          placeholder="Enter HOD name">
+
+        <label>Description</label>
+        <textarea
+          name="description"
+          [(ngModel)]="departmentForm.description"
+          placeholder="Enter department description">
+        </textarea>
+
+        <label>Status</label>
+        <select
+          name="status"
+          [(ngModel)]="departmentForm.status">
+
+          <option value="Active">Active</option>
+          <option value="Inactive">Inactive</option>
+
+        </select>
+
+        <div class="form-actions">
+
+          <button
+            type="button"
+            class="cancel-btn"
+            (click)="closeForm()">
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="save-btn"
+            [disabled]="departmentRef.invalid">
+
+            {{ isEditMode ? 'Update Department' : 'Save Department' }}
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+</div>

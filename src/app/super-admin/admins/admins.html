@@ -1,0 +1,138 @@
+<div class="admins-container">
+
+  <!-- Header -->
+  <div class="page-header">
+    <div>
+      <h2>Admin Management</h2>
+      <p>Manage all college administrators</p>
+    </div>
+
+    <button class="add-btn" (click)="openAddForm()">
+      + Add New Admin
+    </button>
+  </div>
+
+  <!-- Search -->
+  <div class="search-box">
+    <input
+      type="text"
+      placeholder="Search by name or email..."
+      [(ngModel)]="searchText">
+  </div>
+
+  <!-- Admin Table -->
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Admin Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Department</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let admin of filteredAdmins">
+          <td>{{ admin.id }}</td>
+          <td>{{ admin.name }}</td>
+          <td>{{ admin.email }}</td>
+          <td>{{ admin.phone }}</td>
+          <td>{{ admin.department }}</td>
+
+          <td>
+            <span class="status"
+              [class.active]="admin.status === 'Active'"
+              [class.inactive]="admin.status === 'Inactive'">
+              {{ admin.status }}
+            </span>
+          </td>
+
+          <td class="actions">
+            <button class="edit-btn" (click)="editAdmin(admin)">
+              Edit
+            </button>
+
+            <button class="delete-btn" (click)="deleteAdmin(admin.id)">
+              Delete
+            </button>
+          </td>
+        </tr>
+
+        <tr *ngIf="filteredAdmins.length === 0">
+          <td colspan="7" class="no-data">No Admin Found</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Add / Edit Admin Form -->
+  <div class="modal-overlay" *ngIf="showForm">
+
+    <div class="modal">
+
+      <div class="modal-header">
+        <h3>{{ isEditMode ? 'Edit Admin' : 'Add New Admin' }}</h3>
+        <button class="close-btn" (click)="closeForm()">×</button>
+      </div>
+
+      <form (ngSubmit)="saveAdmin()" #adminFormRef="ngForm">
+
+        <label>Admin Name</label>
+        <input
+          type="text"
+          name="name"
+          [(ngModel)]="adminForm.name"
+          required
+          placeholder="Enter admin name">
+
+        <label>Email Address</label>
+        <input
+          type="email"
+          name="email"
+          [(ngModel)]="adminForm.email"
+          required
+          placeholder="Enter email">
+
+        <label>Phone Number</label>
+        <input
+          type="text"
+          name="phone"
+          [(ngModel)]="adminForm.phone"
+          required
+          placeholder="Enter phone number">
+
+        <label>Department</label>
+        <input
+          type="text"
+          name="department"
+          [(ngModel)]="adminForm.department"
+          required
+          placeholder="Enter department">
+
+        <label>Status</label>
+        <select name="status" [(ngModel)]="adminForm.status">
+          <option value="Active">Active</option>
+          <option value="Inactive">Inactive</option>
+        </select>
+
+        <div class="form-actions">
+          <button type="button" class="cancel-btn" (click)="closeForm()">
+            Cancel
+          </button>
+
+          <button type="submit" class="save-btn"
+            [disabled]="adminFormRef.invalid">
+            {{ isEditMode ? 'Update Admin' : 'Save Admin' }}
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+</div>
